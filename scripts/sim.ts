@@ -1,7 +1,7 @@
 // Headless balance simulation (PLAN.md section 4). Runs the real core/ code with a greedy buyer.
 // Exits with an error if the active profile misses a target.
 import { apply, canStudyChassis, canUnlockProduct, type Action } from '../src/core/actions';
-import { hireCost, upgradeCost } from '../src/core/economy';
+import { hireCost, moneyPerSecond, moneyPerTap, rpPerSecond, rpPerTap, upgradeCost } from '../src/core/economy';
 import { formatNumber } from '../src/core/format';
 import { applyOffline } from '../src/core/offline';
 import { canFreeze, freeze } from '../src/core/prestige';
@@ -33,7 +33,7 @@ type Profile = { name: string; first: number; session: number; every: number };
 const ACTIVE: Profile = { name: 'Active', first: 20 * MIN, session: 3 * MIN, every: 30 * MIN };
 const LAZY: Profile = { name: 'Lazy', first: 2 * MIN, session: 2 * MIN, every: 4 * HOUR };
 
-type Unlock = { id: string; at: number; lifetimeMoney: number };
+type Unlock = { id: string; at: number; state: GameState };
 type Run = { unlocks: Unlock[]; end: GameState; finished: boolean };
 
 const isChassis = (id: string): id is ChassisId => CHASSIS_BY_ID.has(id as ChassisId);
@@ -80,7 +80,7 @@ function play(profile: Profile, start: GameState, stopWhen?: (s: GameState) => b
       }
       if (!owns(state, id)) return;
       pending.shift();
-      unlocks.push({ id, at: time, lifetimeMoney: state.lifetimeMoney });
+      unlocks.push({ id, at: time, state });
     }
   };
 
@@ -173,6 +173,19 @@ for (const { name, run } of runs) {
   );
 }
 console.log(`Freeze taken with lifetime $${formatNumber(beforeFreeze.lifetimeMoney)}: +${frozen.freezeSteps * 10}%, kept ${best}.\n`);
+
+// What tapping only one target adds, compared with passive income.
+console.log(`Tapping one target at ${TAPS_PER_SECOND}/s adds, on top of passive income:`);
+for (const id of ['insulin', 'pputida', 'aspergillus', 'moonshot', 'transplant-organs']) {
+  const s = active.unlocks.find((u) => u.id === id)?.state;
+  if (!s) continue;
+  const percent = (tap: number, rate: number) => `+${Math.round((100 * tap * TAPS_PER_SECOND) / rate)}%`;
+  console.log(
+    `  at ${id.padEnd(18)} $ ${percent(moneyPerTap(s), moneyPerSecond(s)).padStart(6)}` +
+      `   RP ${percent(rpPerTap(s), rpPerSecond(s)).padStart(6)}   (Tap power ${s.levels.taps})`,
+  );
+}
+console.log();
 
 const targets: [string, number, number, number][] = [
   // label, seconds, min, max

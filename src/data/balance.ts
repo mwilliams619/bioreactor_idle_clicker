@@ -1,6 +1,6 @@
 // Every economy constant (PLAN.md section 4). Unlock costs sit on the cards in chassis.ts and products.ts.
 
-export type UpgradeId = 'bioreactor' | 'sensors' | 'microbes';
+export type UpgradeId = 'bioreactor' | 'sensors' | 'microbes' | 'taps';
 export type ScientistId = 'grad' | 'postdoc' | 'pi';
 
 export const UPGRADES: Record<
@@ -10,6 +10,7 @@ export const UPGRADES: Record<
   bioreactor: { name: 'Bioreactor', effect: 'More $ from everything', base: 15, growth: 1.22 },
   sensors: { name: 'Sensors', effect: '+5% $/s, room for 2 more Microbes', base: 100, growth: 1.35 },
   microbes: { name: 'Microbes', effect: '+8% $/s each', base: 50, growth: 1.28 },
+  taps: { name: 'Tap power', effect: 'Taps earn more $ and RP', base: 200, growth: 2 },
 };
 
 export const SCIENTISTS: Record<
@@ -33,9 +34,12 @@ export const MICROBES_PER_SENSOR = 2;
 export const OVER_CAP_WEIGHT = 0.25;
 export const MICROBE_MULTIPLIER = 1.08;
 
+/** Share of $/s paid per tap at Tap power 1, and the share each further level adds. */
 export const MONEY_TAP_RATE_SHARE = 0.02;
+export const MONEY_TAP_SHARE_PER_LEVEL = 0.01;
 export const RP_TAP_BASE = 0.5;
 export const RP_TAP_RATE_SHARE = 0.05;
+export const RP_TAP_SHARE_PER_LEVEL = 0.005;
 export const MAX_TAPS_PER_SECOND = 15;
 
 export const OFFLINE_CAP_SECONDS = 8 * 60 * 60;

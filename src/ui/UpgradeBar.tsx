@@ -8,17 +8,19 @@ export function UpgradeBar() {
   return (
     <section class="panel" data-testid="upgrade-bar" aria-label="Upgrades">
       <BuyAmountPicker />
-      {UPGRADE_IDS.map((id) => (
-        <BuyButton
-          key={id}
-          id={id}
-          name={UPGRADES[id].name}
-          owned={`Lv ${s.levels[id]}`}
-          effect={UPGRADES[id].effect}
-          quote={quoteUpgrade(s, id, buyAmount.value)}
-          onBuy={(count) => dispatch({ type: 'buyUpgrade', id, count })}
-        />
-      ))}
+      <div class="buy-grid">
+        {UPGRADE_IDS.map((id) => (
+          <BuyButton
+            key={id}
+            id={id}
+            name={UPGRADES[id].name}
+            owned={`Lv ${s.levels[id]}`}
+            effect={UPGRADES[id].effect}
+            quote={quoteUpgrade(s, id, buyAmount.value)}
+            onBuy={(count) => dispatch({ type: 'buyUpgrade', id, count })}
+          />
+        ))}
+      </div>
     </section>
   );
 }

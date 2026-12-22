@@ -189,6 +189,11 @@ small { color: var(--muted); font-size: 13px; }
 .buy:disabled { background: var(--panel); color: var(--muted); }
 .buy:disabled small { color: var(--muted); }
 
+.buy-grid { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.buy-grid .buy { grid-template-columns: 1fr; align-content: space-between; padding: 6px 10px; }
+.buy-grid .buy .price { grid-column: 1; grid-row: auto; }
+.buy-grid .buy small { line-height: 1.2; }
+
 .group { flex: none; }
 .row {
   display: flex;

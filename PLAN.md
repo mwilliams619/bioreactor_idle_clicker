@@ -63,6 +63,7 @@ The design notes left these open or contradicted themselves. Change any before M
 | 8 | Scientist tiers | Grad Student → Postdoc → PI. |
 | 9 | Prestige affects output only | **It must also multiply RP.** See section 4. |
 | 10 | What survives a freeze? | One chosen product, its chassis, the permanent bonus, codex text already revealed. Everything else resets, including RP and scientists. |
+| 11 | Taps fade once income grows (M2 playtest) | Add a fourth upgrade, Tap power. It raises what each tap pays, on both dishes. |
 
 ## 4. Economy v1
 
@@ -74,18 +75,19 @@ Starting values, from a quick simulation. Expect to tune them.
 bio(L)       = L * 2^floor(L / 25)
 effMicrobes  = min(M, 2*S) + 0.25 * max(0, M - 2*S)      // Sensors cap Microbes
 $/s          = sum(product.base) * bio(B) * (1 + 0.05*(S-1)) * 1.08^(effMicrobes - 1) * prestige
-$ per tap    = bio(B) * prestige + 0.02 * $/s
+$ per tap    = bio(B) * prestige + (0.02 + 0.01*(T-1)) * $/s
 RP/s         = sum(scientists * rate) * prestige
-RP per tap   = 0.5 * prestige + 0.05 * RP/s
+RP per tap   = 0.5 * prestige + (0.05 + 0.005*(T-1)) * RP/s
 ```
 
-B, S and M start at level 1. Level-up cost = `base * growth^(level - 1)`. Hire cost = `base * growth^owned`.
+B, S, M and T (Tap power) start at level 1. Level-up cost = `base * growth^(level - 1)`. Hire cost = `base * growth^owned`.
 
 | Buy | Base $ | Growth | Effect |
 |---|---|---|---|
 | Bioreactor | 15 | 1.22 | see `bio` |
 | Sensors | 100 | 1.35 | +5% output, raises Microbes cap by 2 |
 | Microbes | 50 | 1.28 | ×1.08 output while under the cap |
+| Tap power | 200 | 2.00 | each tap pays +1% of $/s and +0.5% of RP/s |
 | Grad Student | 100 | 1.30 | 0.2 RP/s |
 | Postdoc | 100,000 | 1.35 | 2 RP/s |
 | PI | 100,000,000 | 1.40 | 20 RP/s |
@@ -111,7 +113,7 @@ cost (max -25%) and +2% output (max +50%) for that chassis. Assigned scientists 
 | Lactic acid | 490 | 5 | 4 min |
 | 1,3-Propanediol | 4,300 | 14 | 9 min |
 | Insulin | 10,000 | 25 | 12 min |
-| **Pseudomonas putida** | 24,000 (tuned in M1, was 41,000) | | 19 min |
+| **Pseudomonas putida** | 41,000 | | 19 min |
 | Rhamnolipids | 84,000 | 50 | 30 min |
 | Muconic acid | 84,000 | 90 | 1 h |
 | Sophorolipids | 430,000 | 150 | 1 h |

@@ -16,7 +16,7 @@ const played = (): GameState => ({
   rp: 1234.567,
   lifetimeMoney: 3e22,
   starterTaps: 5,
-  levels: { bioreactor: 80, sensors: 20, microbes: 41 },
+  levels: { bioreactor: 80, sensors: 20, microbes: 41, taps: 1 },
   scientists: { grad: 9, postdoc: 4, pi: 1 },
   chassis: ['yeast', 'ecoli'],
   products: ['riboflavin', 'insulin'],
@@ -42,6 +42,16 @@ describe('save', () => {
     const storage = memoryStorage();
     saveGame(storage, { ...played(), recentTaps: [1, 2, 3] }, 1000);
     const result = loadGame(storage, 1000);
+    expect(result.status).toBe('loaded');
+    expect(result.state).toEqual(played());
+  });
+
+  it('loads a version 1 save with Tap power at level 1', () => {
+    const text = altered((f) => {
+      f.version = 1;
+      delete f.state.levels.taps;
+    });
+    const result = loadGame(memoryStorage({ [SAVE_KEY]: text }), 1000);
     expect(result.status).toBe('loaded');
     expect(result.state).toEqual(played());
   });

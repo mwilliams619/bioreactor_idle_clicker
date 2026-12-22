@@ -43,7 +43,8 @@ export function moneyPerSecond(state: GameState): number {
 export function moneyPerTap(state: GameState): number {
   return (
     bio(state.levels.bioreactor) * prestigeMultiplier(state) +
-    B.MONEY_TAP_RATE_SHARE * moneyPerSecond(state)
+    (B.MONEY_TAP_RATE_SHARE + B.MONEY_TAP_SHARE_PER_LEVEL * (state.levels.taps - 1)) *
+      moneyPerSecond(state)
   );
 }
 
@@ -56,7 +57,8 @@ export function rpPerSecond(state: GameState): number {
 }
 
 export function rpPerTap(state: GameState): number {
-  return B.RP_TAP_BASE * prestigeMultiplier(state) + B.RP_TAP_RATE_SHARE * rpPerSecond(state);
+  const share = B.RP_TAP_RATE_SHARE + B.RP_TAP_SHARE_PER_LEVEL * (state.levels.taps - 1);
+  return B.RP_TAP_BASE * prestigeMultiplier(state) + share * rpPerSecond(state);
 }
 
 /** Cost of the next `count` levels. */

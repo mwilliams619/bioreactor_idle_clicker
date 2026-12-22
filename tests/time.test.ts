@@ -8,7 +8,7 @@ const busy = (): GameState => ({
   ...newGame(),
   money: 12.5,
   products: ['riboflavin', 'insulin'],
-  levels: { bioreactor: 30, sensors: 4, microbes: 11 },
+  levels: { bioreactor: 30, sensors: 4, microbes: 11, taps: 1 },
   scientists: { grad: 7, postdoc: 1, pi: 0 },
   freezeSteps: 3,
 });

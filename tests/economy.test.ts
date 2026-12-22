@@ -53,7 +53,7 @@ describe('formulas', () => {
   it('money per second multiplies every factor', () => {
     const s = game({
       products: ['riboflavin', 'ethanol'],
-      levels: { bioreactor: 25, sensors: 3, microbes: 10 },
+      levels: { bioreactor: 25, sensors: 3, microbes: 10, taps: 1 },
       freezeSteps: 5,
     });
     // base 3, bio 50, sensors 1.1, 7 effective microbes, prestige 1.5
@@ -67,11 +67,24 @@ describe('formulas', () => {
   it('money per tap is bio times prestige plus 2% of the rate', () => {
     const s = game({
       products: ['insulin'],
-      levels: { bioreactor: 10, sensors: 1, microbes: 1 },
+      levels: { bioreactor: 10, sensors: 1, microbes: 1, taps: 1 },
       freezeSteps: 10,
     });
     expect(E.moneyPerSecond(s)).toBe(500);
     expect(E.moneyPerTap(s)).toBe(10 * 2 + 10);
+  });
+
+  it('Tap power raises the share of $/s and RP/s each tap pays, and nothing else', () => {
+    const s = game({
+      products: ['insulin'],
+      levels: { bioreactor: 10, sensors: 1, microbes: 1, taps: 11 },
+      scientists: { grad: 0, postdoc: 5, pi: 0 },
+    });
+    expect(E.moneyPerSecond(s)).toBe(250);
+    expect(E.rpPerSecond(s)).toBe(10);
+    expect(E.moneyPerTap(s)).toBeCloseTo(10 + 0.12 * 250, 8);
+    expect(E.rpPerTap(s)).toBeCloseTo(0.5 + 0.1 * 10, 8);
+    expect(E.upgradeCost(s, 'taps')).toBe(200 * 2 ** 10);
   });
 
   it('RP per second and per tap', () => {

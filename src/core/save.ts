@@ -4,7 +4,8 @@ import { PRODUCT_BY_ID } from '../data/products';
 import { applyOffline, type OfflineResult } from './offline';
 import { newGame, type GameState } from './state';
 
-export const SAVE_VERSION = 1;
+/** 1: first release. 2: added the Tap power upgrade. */
+export const SAVE_VERSION = 2;
 export const SAVE_KEY = 'bioreactor.save';
 export const BACKUP_KEY = 'bioreactor.save.backup';
 
@@ -25,12 +26,13 @@ export function serialize(state: GameState, nowMs: number): string {
   return JSON.stringify({ version: SAVE_VERSION, savedAt: nowMs, state: saved });
 }
 
-/** Throws if the text is not a valid save of this version. */
+/** Reads this version and older ones. Throws if the text is not a valid save. */
 export function deserialize(text: string): { state: GameState; savedAt: number } {
   const file = record(JSON.parse(text));
-  if (file.version !== SAVE_VERSION) throw new Error(`unsupported save version ${file.version}`);
+  if (file.version !== 1 && file.version !== SAVE_VERSION) throw new Error(`unsupported save version ${file.version}`);
   const s = record(file.state);
   const levels = record(s.levels);
+  if (file.version === 1) levels.taps = 1;
   const scientists = record(s.scientists);
   const fresh = newGame();
   for (const id of UPGRADE_IDS) fresh.levels[id] = integer(levels[id], 1);

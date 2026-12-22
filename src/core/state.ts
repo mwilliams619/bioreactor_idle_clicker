@@ -28,7 +28,7 @@ export function newGame(): GameState {
     rp: 0,
     lifetimeMoney: 0,
     starterTaps: 0,
-    levels: { bioreactor: 1, sensors: 1, microbes: 1 },
+    levels: { bioreactor: 1, sensors: 1, microbes: 1, taps: 1 },
     scientists: { grad: 0, postdoc: 0, pi: 0 },
     chassis: [STARTER_CHASSIS],
     products: [],

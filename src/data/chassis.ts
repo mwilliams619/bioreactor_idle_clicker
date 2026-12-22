@@ -17,7 +17,7 @@ export type Chassis = {
 export const CHASSIS: Chassis[] = [
   { id: 'yeast', name: 'Yeast', rpCost: 0 },
   { id: 'ecoli', name: 'E. coli', rpCost: 330 },
-  { id: 'pputida', name: 'Pseudomonas putida', rpCost: 24_000 },
+  { id: 'pputida', name: 'Pseudomonas putida', rpCost: 41_000 },
   { id: 'stemcells', name: 'Stem cells', rpCost: 430_000, requires: 'ecoli' },
   { id: 'aspergillus', name: 'Aspergillus', rpCost: 1_300_000 },
   { id: 'streptomyces', name: 'Streptomyces', rpCost: 3_800_000 },
