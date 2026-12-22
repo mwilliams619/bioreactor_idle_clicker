@@ -1,0 +1,16 @@
+const SUFFIXES = ['', 'K', 'M', 'B', 'T'];
+
+/** 950 → "950", 1234 → "1.23K", 1e15 → "1.00e15". Rounds down so a price never looks affordable early. */
+export function formatNumber(value: number): string {
+  if (value < 1000) return String(Math.floor(value * 10 + 1e-9) / 10);
+  // toExponential gives the exact decimal exponent; log10 can be off by one at powers of ten.
+  const exponent = Number(value.toExponential(15).split('e')[1]);
+  const group = Math.floor(exponent / 3);
+  if (group >= SUFFIXES.length) return `${floorTo(value / 10 ** exponent, 2)}e${exponent}`;
+  return floorTo(value / 1000 ** group, 2 - (exponent % 3)) + SUFFIXES[group];
+}
+
+function floorTo(value: number, decimals: number): string {
+  const scale = 10 ** decimals;
+  return (Math.floor(value * scale + 1e-9) / scale).toFixed(decimals);
+}

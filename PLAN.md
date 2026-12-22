@@ -111,7 +111,7 @@ cost (max -25%) and +2% output (max +50%) for that chassis. Assigned scientists 
 | Lactic acid | 490 | 5 | 4 min |
 | 1,3-Propanediol | 4,300 | 14 | 9 min |
 | Insulin | 10,000 | 25 | 12 min |
-| **Pseudomonas putida** | 41,000 | | 19 min |
+| **Pseudomonas putida** | 24,000 (tuned in M1, was 41,000) | | 19 min |
 | Rhamnolipids | 84,000 | 50 | 30 min |
 | Muconic acid | 84,000 | 90 | 1 h |
 | Sophorolipids | 430,000 | 150 | 1 h |
