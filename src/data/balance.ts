@@ -3,10 +3,13 @@
 export type UpgradeId = 'bioreactor' | 'sensors' | 'microbes';
 export type ScientistId = 'grad' | 'postdoc' | 'pi';
 
-export const UPGRADES: Record<UpgradeId, { name: string; base: number; growth: number }> = {
-  bioreactor: { name: 'Bioreactor', base: 15, growth: 1.22 },
-  sensors: { name: 'Sensors', base: 100, growth: 1.35 },
-  microbes: { name: 'Microbes', base: 50, growth: 1.28 },
+export const UPGRADES: Record<
+  UpgradeId,
+  { name: string; effect: string; base: number; growth: number }
+> = {
+  bioreactor: { name: 'Bioreactor', effect: 'More $ from everything', base: 15, growth: 1.22 },
+  sensors: { name: 'Sensors', effect: '+5% $/s, room for 2 more Microbes', base: 100, growth: 1.35 },
+  microbes: { name: 'Microbes', effect: '+8% $/s each', base: 50, growth: 1.28 },
 };
 
 export const SCIENTISTS: Record<

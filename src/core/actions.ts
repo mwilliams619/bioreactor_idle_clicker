@@ -5,8 +5,8 @@ import {
   type ScientistId,
   type UpgradeId,
 } from '../data/balance';
-import { CHASSIS_BY_ID, type ChassisId } from '../data/chassis';
-import { PRODUCT_BY_ID } from '../data/products';
+import { CHASSIS, CHASSIS_BY_ID, type ChassisId } from '../data/chassis';
+import { PRODUCT_BY_ID, PRODUCTS } from '../data/products';
 import { hireCost, moneyPerTap, rpPerTap, upgradeCost } from './economy';
 import { freeze } from './prestige';
 import type { GameState } from './state';
@@ -16,8 +16,8 @@ export type Action =
   /** `at` is the tap time in milliseconds, used only for the tap limit. */
   | { type: 'tapReactor'; at: number }
   | { type: 'tapPetri'; at: number }
-  | { type: 'buyUpgrade'; id: UpgradeId }
-  | { type: 'hire'; id: ScientistId }
+  | { type: 'buyUpgrade'; id: UpgradeId; count?: number }
+  | { type: 'hire'; id: ScientistId; count?: number }
   | { type: 'studyChassis'; id: ChassisId }
   | { type: 'unlockProduct'; id: string }
   | { type: 'selectProduct'; id: string }
@@ -37,6 +37,16 @@ export function canUnlockProduct(state: GameState, id: string): boolean {
   if (id === STARTER_PRODUCT) return false;
   return state.chassis.includes(product.chassis) && state.rp >= product.rpCost;
 }
+
+/** True when any chassis or product can be bought right now. */
+export function hasAffordableResearch(state: GameState): boolean {
+  return (
+    CHASSIS.some((c) => canStudyChassis(state, c.id)) ||
+    PRODUCTS.some((p) => canUnlockProduct(state, p.id))
+  );
+}
+
+const isCount = (n: number) => Number.isInteger(n) && n > 0;
 
 function reveal(revealed: string[], id: string): string[] {
   return revealed.includes(id) ? revealed : [...revealed, id];
@@ -76,21 +86,23 @@ export function apply(state: GameState, action: Action): GameState {
       return tapped ? { ...tapped, rp: state.rp + rpPerTap(state) } : state;
     }
     case 'buyUpgrade': {
-      const cost = upgradeCost(state, action.id);
-      if (state.money < cost) return state;
+      const count = action.count ?? 1;
+      const cost = upgradeCost(state, action.id, count);
+      if (!isCount(count) || state.money < cost) return state;
       return {
         ...state,
         money: state.money - cost,
-        levels: { ...state.levels, [action.id]: state.levels[action.id] + 1 },
+        levels: { ...state.levels, [action.id]: state.levels[action.id] + count },
       };
     }
     case 'hire': {
-      const cost = hireCost(state, action.id);
-      if (state.money < cost) return state;
+      const count = action.count ?? 1;
+      const cost = hireCost(state, action.id, count);
+      if (!isCount(count) || state.money < cost) return state;
       return {
         ...state,
         money: state.money - cost,
-        scientists: { ...state.scientists, [action.id]: state.scientists[action.id] + 1 },
+        scientists: { ...state.scientists, [action.id]: state.scientists[action.id] + count },
       };
     }
     case 'studyChassis': {

@@ -1,8 +1,42 @@
 import { describe, expect, it } from 'vitest';
+import { apply } from '../src/core/actions';
 import * as E from '../src/core/economy';
 import { newGame, type GameState } from '../src/core/state';
 
 const game = (over: Partial<GameState> = {}): GameState => ({ ...newGame(), ...over });
+
+describe('bulk buying', () => {
+  it('×10 costs the sum of ten single purchases, all or nothing', () => {
+    let s = game({ money: 1e6 });
+    const q = E.quoteUpgrade(s, 'bioreactor', 10);
+    expect(q.count).toBe(10);
+    for (let i = 0; i < 10; i++) s = apply(s, { type: 'buyUpgrade', id: 'bioreactor' });
+    expect(1e6 - s.money).toBeCloseTo(q.cost, 6);
+    expect(E.quoteUpgrade(game({ money: q.cost - 0.01 }), 'bioreactor', 10).affordable).toBe(false);
+  });
+
+  it.each([100, 5_000, 3e9, 1e22])('max with $%d buys all it can and no more', (money) => {
+    const s = game({ money });
+    const q = E.quoteHire(s, 'grad', 'max');
+    expect(q.affordable).toBe(true);
+    const after = apply(s, { type: 'hire', id: 'grad', count: q.count });
+    expect(after.scientists.grad).toBe(q.count);
+    expect(after.money).toBeGreaterThanOrEqual(0);
+    expect(E.hireCost(s, 'grad', q.count + 1)).toBeGreaterThan(money);
+  });
+
+  it('max quotes one unaffordable item when broke', () => {
+    expect(E.quoteUpgrade(newGame(), 'sensors', 'max')).toEqual({ count: 1, cost: 100, affordable: false });
+  });
+
+  it('rejects invalid counts', () => {
+    const s = game({ money: 1e6 });
+    for (const count of [0, -1, 1.5, NaN]) {
+      expect(apply(s, { type: 'hire', id: 'grad', count })).toBe(s);
+      expect(apply(s, { type: 'buyUpgrade', id: 'sensors', count })).toBe(s);
+    }
+  });
+});
 
 describe('formulas', () => {
   it('bio doubles every 25 levels', () => {

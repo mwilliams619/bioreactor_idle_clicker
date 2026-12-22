@@ -24,6 +24,7 @@ Playwright (one smoke test), `localStorage` saves, PWA. No Phaser, no big-number
 
 ## Commands
 - `npm run dev`: dev server (open at 390×844 in device mode)
+- `npm run dev -- --host`: same, reachable from a phone on the same Wi-Fi
 - `npm run build`: typecheck + production build
 - `npm test`: Vitest unit tests (`tests/**/*.test.ts`)
 - `npm run test:e2e`: Playwright smoke test at 390×844 (builds and previews first)
