@@ -74,12 +74,12 @@ test('the tutorial can be finished from a clean save, and resumes after a reload
     await expect(grad).toBeEnabled({ timeout: 10_000 });
     await grad.tap();
   }
-  // Tap every 10 ms from inside the page; real taps through Playwright take far longer each.
+  // Five taps every 10 ms from inside the page; real taps through Playwright take far longer each.
   await page.evaluate(async () => {
     const dish = document.querySelector('[data-testid="petri-dish"]')!;
     const press = { bubbles: true, button: 0, clientX: 300, clientY: 400 };
     while (document.querySelector('[data-step="tapPetri"]')) {
-      dish.dispatchEvent(new PointerEvent('pointerdown', press));
+      for (let i = 0; i < 5; i++) dish.dispatchEvent(new PointerEvent('pointerdown', press));
       await new Promise((resolve) => setTimeout(resolve, 10));
     }
   });

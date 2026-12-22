@@ -120,7 +120,7 @@ In unlock order, with times from `npm run sim`. Organism for each product: `src/
 | Rhamnolipids | 84.0K | 50 | 30.0 min |
 | Muconic acid | 84.0K | 90 | 31.8 min |
 | Sophorolipids | 430K | 150 | 1.0 h |
-| **Stem cells** | 430K |  | 1.5 h |
+| **Stem cells** (needs E. coli) | 430K |  | 1.5 h |
 | Ground meat | 790K | 300 | 2.0 h |
 | Sausage | 790K | 500 | 2.0 h |
 | Cultivated chicken | 1.10M | 900 | 2.5 h |
