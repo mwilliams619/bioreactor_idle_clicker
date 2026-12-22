@@ -30,6 +30,7 @@ describe('freeze', () => {
       selectedProduct: 'insulin',
       freezeSteps: 6,
       revealed: ready().revealed,
+      tutorialDone: true,
     });
     expect(prestigeMultiplier(s)).toBeCloseTo(1.6, 12);
   });

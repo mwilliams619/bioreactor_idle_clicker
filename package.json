@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "sim": "tsx scripts/sim.ts",
+    "cards": "tsx scripts/import-cards.ts",
     "check": "tsx scripts/check-content.ts"
   },
   "dependencies": {

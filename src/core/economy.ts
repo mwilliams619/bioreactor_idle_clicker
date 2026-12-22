@@ -11,6 +11,11 @@ export function microbesCap(sensors: number): number {
   return B.MICROBES_PER_SENSOR * sensors;
 }
 
+/** True when the next Microbes level would count for less than a full one. */
+export function microbesAtCap(state: GameState): boolean {
+  return state.levels.microbes >= microbesCap(state.levels.sensors);
+}
+
 export function effectiveMicrobes(microbes: number, sensors: number): number {
   const cap = microbesCap(sensors);
   return Math.min(microbes, cap) + B.OVER_CAP_WEIGHT * Math.max(0, microbes - cap);

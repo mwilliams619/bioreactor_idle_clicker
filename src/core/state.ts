@@ -18,6 +18,8 @@ export type GameState = {
   freezeSteps: number;
   /** Chassis and product ids whose codex text has been seen. Survives a freeze. */
   revealed: string[];
+  /** The tutorial was finished or skipped. Survives a freeze. */
+  tutorialDone: boolean;
   /** Accepted tap times (ms) in the last second. Never saved. */
   recentTaps: number[];
 };
@@ -35,6 +37,7 @@ export function newGame(): GameState {
     selectedProduct: null,
     freezeSteps: 0,
     revealed: [STARTER_CHASSIS],
+    tutorialDone: false,
     recentTaps: [],
   };
 }

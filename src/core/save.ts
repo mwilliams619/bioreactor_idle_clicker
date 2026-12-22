@@ -1,11 +1,15 @@
-import { SCIENTIST_IDS, UPGRADE_IDS } from '../data/balance';
+import { SCIENTIST_IDS, TUTORIAL_CHASSIS, UPGRADE_IDS } from '../data/balance';
 import { CHASSIS_BY_ID, type ChassisId } from '../data/chassis';
 import { PRODUCT_BY_ID } from '../data/products';
 import { applyOffline, type OfflineResult } from './offline';
 import { newGame, type GameState } from './state';
 
-/** 1: first release. 2: added the Tap power upgrade. */
-export const SAVE_VERSION = 2;
+/**
+ * 1: first release.
+ * 2: added the Tap power upgrade.
+ * 3: added the tutorial; new card sheet renamed three products and moved others to new organisms.
+ */
+export const SAVE_VERSION = 3;
 export const SAVE_KEY = 'bioreactor.save';
 export const BACKUP_KEY = 'bioreactor.save.backup';
 
@@ -29,10 +33,12 @@ export function serialize(state: GameState, nowMs: number): string {
 /** Reads this version and older ones. Throws if the text is not a valid save. */
 export function deserialize(text: string): { state: GameState; savedAt: number } {
   const file = record(JSON.parse(text));
-  if (file.version !== 1 && file.version !== SAVE_VERSION) throw new Error(`unsupported save version ${file.version}`);
+  const version = integer(file.version, 1);
+  if (version > SAVE_VERSION) throw new Error(`unsupported save version ${version}`);
   const s = record(file.state);
+  if (version < 2) record(s.levels).taps = 1;
+  if (version < 3) migrateTo3(s);
   const levels = record(s.levels);
-  if (file.version === 1) levels.taps = 1;
   const scientists = record(s.scientists);
   const fresh = newGame();
   for (const id of UPGRADE_IDS) fresh.levels[id] = integer(levels[id], 1);
@@ -42,6 +48,7 @@ export function deserialize(text: string): { state: GameState; savedAt: number }
   const chassis = strings(s.chassis);
   if (!products.every((id) => PRODUCT_BY_ID.has(id))) throw new Error('unknown product');
   if (!chassis.every((id) => CHASSIS_BY_ID.has(id as ChassisId))) throw new Error('unknown chassis');
+  if (typeof s.tutorialDone !== 'boolean') throw new Error('expected true or false');
   const selected = s.selectedProduct;
   if (selected !== null && !products.includes(selected as string)) {
     throw new Error('selected product is not unlocked');
@@ -60,8 +67,28 @@ export function deserialize(text: string): { state: GameState; savedAt: number }
       selectedProduct: selected as string | null,
       freezeSteps: integer(s.freezeSteps, 0),
       revealed: strings(s.revealed),
+      tutorialDone: s.tutorialDone,
     },
   };
+}
+
+const RENAMED_IN_3: Record<string, string> = {
+  'chicken-nuggets': 'cultivated-chicken',
+  'polyketide-antibiotic': 'lovastatin',
+  'co2-acetone': 'waste-gas-acetone',
+};
+
+function migrateTo3(s: Record<string, unknown>) {
+  const rename = (id: string) => RENAMED_IN_3[id] ?? id;
+  const products = strings(s.products).map(rename);
+  const homes = products.flatMap((id) => PRODUCT_BY_ID.get(id)?.chassis ?? []);
+  s.products = products;
+  // An owned product always has its organism studied, even if it moved.
+  const chassis = [...new Set([...strings(s.chassis), ...homes])];
+  s.chassis = chassis;
+  s.revealed = [...new Set([...strings(s.revealed).map(rename), ...chassis])];
+  if (typeof s.selectedProduct === 'string') s.selectedProduct = rename(s.selectedProduct);
+  s.tutorialDone = chassis.includes(TUTORIAL_CHASSIS) || s.freezeSteps !== 0;
 }
 
 export function saveGame(storage: SaveStorage, state: GameState, nowMs: number): void {

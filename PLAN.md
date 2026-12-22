@@ -56,7 +56,7 @@ The design notes left these open or contradicted themselves. Change any before M
 | 1 | One active product, or all at once? | All unlocked products earn at once. The selected one only sets the bioreactor's colour and bubbles. |
 | 2 | Riboflavin comes before any chassis in the tutorial, but needs Yeast | The player starts with Yeast studied. Riboflavin is free after 5 taps. |
 | 3 | "Beer → Ethanol → Liquor" track has no cards | Cut as a track. Beer and spirits appear in Ethanol's icon and text. |
-| 4 | "~20 products" | The notes list 26. Build all 26; art and text can land in batches. |
+| 4 | "~20 products" | The notes list 26. Superseded by decision 12. |
 | 5 | Follistatin is missing from the chassis table | Goes under Moonshot chassis. |
 | 6 | Research costs "RP + time/scientists" | RP only. No timers. |
 | 7 | Are moonshots purchasable? | Yes, all of them. |
@@ -64,6 +64,7 @@ The design notes left these open or contradicted themselves. Change any before M
 | 9 | Prestige affects output only | **It must also multiply RP.** See section 4. |
 | 10 | What survives a freeze? | One chosen product, its chassis, the permanent bonus, codex text already revealed. Everything else resets, including RP and scientists. |
 | 11 | Taps fade once income grows (M2 playtest) | Add a fourth upgrade, Tap power. It raises what each tap pays, on both dishes. |
+| 12 | Card sheet (Dec 2026) replaces the design notes' cards | 8 chassis and 33 products. New chassis: *Clostridium autoethanogenum*. Lovastatin replaces the polyketide antibiotic, Cultivated chicken replaces Chicken nuggets, and Waste-gas acetone replaces CO₂-derived acetone. Sophorolipids sit under Yeast and Norleucine under E. coli. |
 
 ## 4. Economy v1
 
@@ -103,41 +104,51 @@ cost (max -25%) and +2% output (max +50%) for that chassis. Assigned scientists 
 
 "Sim time" is elapsed time for a player who taps for 20 minutes, then returns for 3 minutes every half hour.
 
+In unlock order, with times from `npm run sim`. Organism for each product: `src/data/products.ts`.
+
 | Chassis or product | RP | Base $/s | Sim time |
 |---|---|---|---|
 | **Yeast** | start | | 0 |
-| Riboflavin | 0 (tutorial) | 1 | <1 min |
-| Ethanol | 93 | 2 | 1 min |
-| Artemisinin precursor | 830 | 8 | 6 min |
-| **E. coli** | 330 | | 2 min |
-| Lactic acid | 490 | 5 | 4 min |
-| 1,3-Propanediol | 4,300 | 14 | 9 min |
-| Insulin | 10,000 | 25 | 12 min |
-| **Pseudomonas putida** | 41,000 | | 19 min |
-| Rhamnolipids | 84,000 | 50 | 30 min |
-| Muconic acid | 84,000 | 90 | 1 h |
-| Sophorolipids | 430,000 | 150 | 1 h |
-| **Stem cells** (needs E. coli) | 430,000 | | 1.5 h |
-| Ground meat | 790,000 | 300 | 2 h |
-| Sausage | 790,000 | 500 | 2 h |
-| Chicken nuggets | 1.1M | 900 | 2.5 h |
-| Steak | 8.2M | 100,000 | 13.5 h |
-| Transplant organs | 36M | 2.5M | 30.5 h |
-| **Aspergillus** | 1.3M | | 3 h |
-| Citric acid | 1.3M | 1,800 | 3.5 h |
-| Polyketide antibiotic | 3.2M | 3,000 | 4.5 h |
-| Ergothioneine | 3.2M | 5,000 | 5.5 h |
-| **Streptomyces** | 3.8M | | 6 h |
-| L-Propargylglycine | 3.8M | 10,000 | 7 h |
-| Norleucine | 4.4M | 17,000 | 8 h |
-| Fluorinated amino acid | 7M | 30,000 | 9.5 h |
-| **Moonshot chassis** | 7.5M | | 10.5 h |
-| Space carotenoids | 7.5M | 60,000 | 12 h |
-| Follistatin | 12M | 150,000 | 15.5 h |
-| AI-designed phage | 12M | 250,000 | 17.5 h |
-| De novo binder protein | 16M | 400,000 | 19.5 h |
-| CO₂-derived acetone | 20M | 700,000 | 22.5 h |
-| Xenobots | 24M | 1.2M | 25.5 h |
+| Riboflavin | 0 | 1 | 0.0 min |
+| Ethanol | 93 | 2 | 0.9 min |
+| **E. coli** | 330 |  | 2.6 min |
+| Lactic acid | 490 | 5 | 4.1 min |
+| Artemisinin precursor | 830 | 8 | 5.9 min |
+| 1,3-Propanediol | 4.30K | 14 | 8.6 min |
+| Insulin | 10.0K | 25 | 11.8 min |
+| **Pseudomonas putida** | 41.0K |  | 17.9 min |
+| Rhamnolipids | 84.0K | 50 | 30.0 min |
+| Muconic acid | 84.0K | 90 | 31.8 min |
+| Sophorolipids | 430K | 150 | 1.0 h |
+| **Stem cells** | 430K |  | 1.5 h |
+| Ground meat | 790K | 300 | 2.0 h |
+| Sausage | 790K | 500 | 2.0 h |
+| Cultivated chicken | 1.10M | 900 | 2.5 h |
+| **Aspergillus** | 1.30M |  | 3.0 h |
+| Citric acid | 1.30M | 1.80K | 3.5 h |
+| **Clostridium autoethanogenum** | 2.50M |  | 4.0 h |
+| Waste-gas ethanol | 2.50M | 2.20K | 5.0 h |
+| Feed protein | 2.50M | 2.60K | 5.5 h |
+| Lovastatin | 3.20M | 3.00K | 6.0 h |
+| Ergothioneine | 3.20M | 5.00K | 7.0 h |
+| Isopropanol | 3.50M | 6.50K | 7.5 h |
+| **Streptomyces** | 3.80M |  | 8.5 h |
+| L-Propargylglycine | 3.80M | 10.0K | 9.0 h |
+| Ethylene | 4.00M | 12.0K | 10.0 h |
+| Ethylene glycol (MEG) | 4.00M | 14.0K | 10.5 h |
+| Norleucine | 4.40M | 17.0K | 11.5 h |
+| Polyethylene | 5.00M | 22.0K | 12.5 h |
+| Fluorinated amino acid | 7.00M | 30.0K | 13.5 h |
+| **Moonshot chassis** | 7.50M |  | 14.5 h |
+| Space carotenoids | 7.50M | 60.0K | 16.0 h |
+| Isoprene | 8.00M | 80.0K | 17.0 h |
+| Steak | 8.20M | 100K | 18.0 h |
+| Follistatin | 12.0M | 150K | 20.0 h |
+| AI-designed phage | 12.0M | 250K | 21.5 h |
+| De novo binder protein | 16.0M | 400K | 23.5 h |
+| Waste-gas acetone | 20.0M | 700K | 26.5 h |
+| Xenobots | 24.0M | 1.20M | 29.5 h |
+| Transplant organs | 36.0M | 2.50M | 33.5 h |
 
 ### Prestige: "Freeze the strain"
 
@@ -188,7 +199,7 @@ Tutorial: 5 taps → free Riboflavin → prompt to tap the petri dish → study 
 Notebook: Chassis tab and Products tab. Cards show badge, icon, one-liner, nerd note and game stats.
 Locked moonshot cards show their name, badge and nerd note.
 When Microbes exceed the Sensors cap, show it on the button with a link to "you can't control what you can't measure".
-**Done when:** the Playwright test completes the tutorial from a clean save, and all 26 products and 7 chassis render from data.
+**Done when:** the Playwright test completes the tutorial from a clean save, and all 33 products and 8 chassis render from data.
 
 ### M4: Scientists and prestige
 Assign scientists to a chassis. Freeze flow: one button, one sentence, choose the product to keep, confirm.
@@ -223,6 +234,8 @@ Claude Code drafts text from DESIGN.md. **I** set `verified: true`.
 
 ### Corrections to the design notes
 
+Handled in the card sheet (`docs/cards.csv`). Open checks are listed in `docs/SCIENCE_REVIEW.md`.
+
 | Item | Problem | Do this |
 |---|---|---|
 | Chicken nuggets | Believer Meats cleared FDA and USDA in 2025, then shut down that December ([source](https://www.foodprocessing.com/ingredients/animal-proteins/news/55337945/believer-meats-shuts-down-operations)) | Rewrite the note. Confirm that someone sells cultured chicken now before using "Available Now". |
@@ -239,7 +252,7 @@ which companies sell which consumer products.
 
 ## 7. Open questions for me
 
-1. Sophorolipids and Norleucine: move to their true organisms, or keep the branches and explain in the codex? *Default: keep and explain.*
+1. Sophorolipids and Norleucine: *Settled: moved, see decision 12.*
 2. Game name? *Default: "Bioreactor" as a placeholder.*
 3. Web only, or app stores later? *Default: PWA first.*
 4. Who draws the 26 icons? *Default: simple code-drawn pixel art until replaced.*

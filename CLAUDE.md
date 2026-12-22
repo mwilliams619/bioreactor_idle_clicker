@@ -11,7 +11,8 @@ its "Done when" checks. M2 ends with a human playtest: do not start M3 until the
 - All code, no game editor.
 - `src/core/` is pure TypeScript with no DOM access (no `window`, `document`, `localStorage`, Preact).
   Pass storage in as a parameter. `tests/purity.test.ts` enforces this for `src/core/` and `src/data/`.
-- All balance numbers live in `src/data/balance.ts`; all card text lives in `src/data/`. Never in components.
+- All balance numbers live in `src/data/balance.ts`; unlock costs in `chassis.ts` and `products.ts`.
+  Card text comes from `docs/cards.csv`: never edit `src/data/cards.ts` by hand, and keep text out of components.
 - Core API: `tick(state, dtSeconds) => state`, `apply(state, action) => state`. The UI dispatches actions
   and renders state; it never computes costs or rates.
 - Do not add mechanics. DESIGN.md's "What Was Cut" list is binding.
@@ -29,6 +30,7 @@ Playwright (one smoke test), `localStorage` saves, PWA. No Phaser, no big-number
 - `npm test`: Vitest unit tests (`tests/**/*.test.ts`)
 - `npm run test:e2e`: Playwright smoke test at 390×844 (builds and previews first)
 - `npm run sim`: headless balance simulation (`scripts/sim.ts`)
+- `npm run cards [export.csv]`: import card text from the sheet into `src/data/cards.ts` and `docs/SCIENCE_REVIEW.md`
 - `npm run check`: content release gate (`scripts/check-content.ts`)
 
 ## Layout

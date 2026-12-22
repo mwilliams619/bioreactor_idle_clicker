@@ -49,6 +49,9 @@ export const STARTER_PRODUCT = 'riboflavin';
 /** Bioreactor taps that earn the starter product for free. */
 export const STARTER_TAPS = 5;
 
+/** Studying this ends the tutorial. */
+export const TUTORIAL_CHASSIS = 'ecoli';
+
 export const FREEZE_CHASSIS = 'aspergillus';
 export const FREEZE_STEP = 0.1;
 export const FREEZE_LOG_OFFSET = 10;

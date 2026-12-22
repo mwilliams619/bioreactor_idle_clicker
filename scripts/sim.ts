@@ -23,10 +23,11 @@ const LIMIT = 1000 * HOUR;
 const ORDER = [
   'riboflavin', 'ethanol', 'ecoli', 'lactic-acid', 'artemisinin', 'propanediol', 'insulin',
   'pputida', 'rhamnolipids', 'muconic-acid', 'sophorolipids', 'stemcells', 'ground-meat', 'sausage',
-  'chicken-nuggets', 'aspergillus', 'citric-acid', 'polyketide-antibiotic', 'ergothioneine',
-  'streptomyces', 'propargylglycine', 'norleucine', 'fluorinated-amino-acid', 'moonshot',
-  'space-carotenoids', 'steak', 'follistatin', 'ai-phage', 'binder-protein', 'co2-acetone',
-  'xenobots', 'transplant-organs',
+  'cultivated-chicken', 'aspergillus', 'citric-acid', 'cautoethanogenum', 'waste-gas-ethanol',
+  'feed-protein', 'lovastatin', 'ergothioneine', 'isopropanol', 'streptomyces', 'propargylglycine',
+  'ethylene', 'ethylene-glycol', 'norleucine', 'polyethylene', 'fluorinated-amino-acid', 'moonshot',
+  'space-carotenoids', 'isoprene', 'steak', 'follistatin', 'ai-phage', 'binder-protein',
+  'waste-gas-acetone', 'xenobots', 'transplant-organs',
 ];
 
 type Profile = { name: string; first: number; session: number; every: number };
@@ -124,7 +125,7 @@ function longestWait(run: Run): { wait: number; id: string } {
 
 function printTable(runs: { name: string; run: Run }[]) {
   console.log(
-    'Unlock'.padEnd(26) + 'RP'.padStart(8) + 'Base $/s'.padStart(10) +
+    'Unlock'.padEnd(30) + 'RP'.padStart(8) + 'Base $/s'.padStart(10) +
       runs.map((r) => r.name.padStart(13)).join(''),
   );
   for (const id of ORDER) {
@@ -132,7 +133,7 @@ function printTable(runs: { name: string; run: Run }[]) {
     const product = PRODUCT_BY_ID.get(id);
     const name = chassis ? `[${chassis.name}]` : product!.name;
     console.log(
-      name.padEnd(26) +
+      name.padEnd(30) +
         formatNumber((chassis ?? product)!.rpCost).padStart(8) +
         (product ? formatNumber(product.baseRate) : '').padStart(10) +
         runs
@@ -144,6 +145,11 @@ function printTable(runs: { name: string; run: Run }[]) {
     );
   }
 }
+
+const missing = [...CHASSIS_BY_ID.keys(), ...PRODUCT_BY_ID.keys()].filter(
+  (id) => id !== 'yeast' && !ORDER.includes(id),
+);
+if (missing.length > 0) throw new Error(`not in ORDER: ${missing.join(', ')}`);
 
 const active = play(ACTIVE, newGame());
 const lazy = play(LAZY, newGame());

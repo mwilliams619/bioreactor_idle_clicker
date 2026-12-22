@@ -11,8 +11,19 @@ const SAVE_MS = 10_000;
 
 export const game = signal<GameState>(newGame());
 export const buyAmount = signal<BuyAmount>(1);
-export type Tab = 'upgrades' | 'scientists' | 'research';
+export type Tab = 'upgrades' | 'scientists' | 'research' | 'notebook';
 export const tab = signal<Tab>('upgrades');
+export type NotebookTab = 'chassis' | 'products';
+export const notebookTab = signal<NotebookTab>('chassis');
+/** Card the Notebook should scroll to when it opens. */
+export const focusCard = signal<string | null>(null);
+
+export function openCard(id: string, page: NotebookTab) {
+  notebookTab.value = page;
+  focusCard.value = id;
+  tab.value = 'notebook';
+}
+
 export const notice = signal<string | null>(null);
 
 let lastTick = 0;

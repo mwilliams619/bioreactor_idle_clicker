@@ -23,6 +23,7 @@ const played = (): GameState => ({
   selectedProduct: 'insulin',
   freezeSteps: 4,
   revealed: ['yeast', 'riboflavin', 'steak'],
+  tutorialDone: true,
   recentTaps: [],
 });
 
@@ -50,10 +51,38 @@ describe('save', () => {
     const text = altered((f) => {
       f.version = 1;
       delete f.state.levels.taps;
+      delete f.state.tutorialDone;
     });
     const result = loadGame(memoryStorage({ [SAVE_KEY]: text }), 1000);
     expect(result.status).toBe('loaded');
-    expect(result.state).toEqual(played());
+    expect(result.state).toEqual({ ...played(), revealed: [...played().revealed, 'ecoli'] });
+  });
+
+  it('carries renamed and moved products over from a version 2 save', () => {
+    const text = altered((f) => {
+      f.version = 2;
+      delete f.state.tutorialDone;
+      f.state.chassis = ['yeast', 'ecoli', 'moonshot'];
+      f.state.products = ['riboflavin', 'chicken-nuggets', 'polyketide-antibiotic', 'co2-acetone'];
+      f.state.selectedProduct = 'co2-acetone';
+      f.state.revealed = ['yeast', 'chicken-nuggets'];
+    });
+    const { status, state } = loadGame(memoryStorage({ [SAVE_KEY]: text }), 1000);
+    expect(status).toBe('loaded');
+    expect(state.products).toEqual(['riboflavin', 'cultivated-chicken', 'lovastatin', 'waste-gas-acetone']);
+    expect(state.selectedProduct).toBe('waste-gas-acetone');
+    expect(state.chassis).toContain('cautoethanogenum');
+    expect(state.revealed).toContain('cultivated-chicken');
+    expect(state.money).toBeGreaterThanOrEqual(played().money);
+  });
+
+  it('shows the tutorial to an old save that never reached E. coli', () => {
+    const text = altered((f) => {
+      f.version = 2;
+      delete f.state.tutorialDone;
+      Object.assign(f.state, { chassis: ['yeast'], products: ['riboflavin'], selectedProduct: 'riboflavin', freezeSteps: 0 });
+    });
+    expect(loadGame(memoryStorage({ [SAVE_KEY]: text }), 1000).state.tutorialDone).toBe(false);
   });
 
   it('pays offline earnings on load', () => {

@@ -21,6 +21,7 @@ export type Action =
   | { type: 'studyChassis'; id: ChassisId }
   | { type: 'unlockProduct'; id: string }
   | { type: 'selectProduct'; id: string }
+  | { type: 'endTutorial' }
   | { type: 'freeze'; keepProduct: string };
 
 export function canStudyChassis(state: GameState, id: ChassisId): boolean {
@@ -123,6 +124,8 @@ export function apply(state: GameState, action: Action): GameState {
       return state.products.includes(action.id)
         ? { ...state, selectedProduct: action.id }
         : state;
+    case 'endTutorial':
+      return state.tutorialDone ? state : { ...state, tutorialDone: true };
     case 'freeze':
       return freeze(state, action.keepProduct);
   }

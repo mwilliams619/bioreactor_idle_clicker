@@ -28,5 +28,6 @@ export function freeze(state: GameState, keepProduct: string): GameState {
     selectedProduct: kept.id,
     freezeSteps: state.freezeSteps + freezeStepsGained(state.lifetimeMoney),
     revealed: state.revealed,
+    tutorialDone: true,
   };
 }
