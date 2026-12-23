@@ -9,7 +9,6 @@ type Economy = {
   /** Key in cards.ts, and the icon's file name. */
   icon: string;
   color: string;
-  realHost?: string; // when the real organism differs from the game branch
 };
 
 /** Card and balance data for one product (PLAN.md section 6). Text comes from the card sheet. */
@@ -23,7 +22,6 @@ const ECONOMY: Economy[] = [
     baseRate: 1,
     icon: 'riboflavin',
     color: '#f2c230',
-    realHost: 'Bacillus subtilis and Ashbya gossypii',
   },
   {
     id: 'ethanol',
@@ -48,7 +46,6 @@ const ECONOMY: Economy[] = [
     baseRate: 150,
     icon: 'sophorolipids',
     color: '#f5d58a',
-    realHost: 'Starmerella bombicola',
   },
   {
     id: 'lactic-acid',

@@ -349,7 +349,7 @@ export const CARDS: Record<string, CardText> = {
     "name": "Waste-gas ethanol",
     "organism": "C. autoethanogenum",
     "oneLiner": "Ethanol made from factory gases instead of crops.",
-    "nerdNote": "LanzaTech's microbes turn gases such as steel-mill emissions into ethanol, sold as CarbonSmart. It is a starting point for many other products.",
+    "nerdNote": "Gas-eating microbes turn emissions, such as those from steel mills, into ethanol. It is sold commercially and is a starting point for many other products.",
     "status": "available",
     "sources": [
       "https://www.sec.gov/Archives/edgar/data/0001843724/000162828026074001/ex991lnzapressrelease_3q26.htm",
@@ -372,7 +372,7 @@ export const CARDS: Record<string, CardText> = {
     "name": "Feed protein",
     "organism": "C. autoethanogenum",
     "oneLiner": "The microbes themselves become protein for animal feed.",
-    "nerdNote": "Gas fermentation yields protein-rich cells as a co-product. LanzaTech's separate food protein project uses a different microbe.",
+    "nerdNote": "As the microbes turn gas into ethanol, they also multiply. The protein-rich cells are a co-product that can go into animal feed.",
     "status": "available",
     "sources": [
       "https://lanzatech.com/shareholder-letter-september-2024/",
@@ -384,7 +384,7 @@ export const CARDS: Record<string, CardText> = {
     "name": "Ethylene",
     "organism": "C. autoethanogenum",
     "oneLiner": "A key building block for plastics, made from ethanol.",
-    "nerdNote": "Downstream processing, not direct fermentation: ethanol is chemically dehydrated to ethylene. LanzaTech and Technip Energies have worked on this route from captured CO₂.",
+    "nerdNote": "Downstream processing, not direct fermentation: ethanol is chemically dehydrated to ethylene. The same step works with ethanol made from captured carbon.",
     "status": "development",
     "sources": [
       "https://ethanol.org/ethanol-today/vented-waste-transformed",
@@ -396,7 +396,7 @@ export const CARDS: Record<string, CardText> = {
     "name": "Polyethylene",
     "organism": "C. autoethanogenum",
     "oneLiner": "Everyday plastic made by way of waste-gas ethanol.",
-    "nerdNote": "Downstream processing, not direct fermentation: LanzaTech ethanol has been turned into ethylene and then polyethylene for packaging.",
+    "nerdNote": "Downstream processing, not direct fermentation: waste-gas ethanol is turned into ethylene, then into polyethylene for packaging.",
     "status": "available",
     "sources": [
       "https://www.sec.gov/Archives/edgar/data/1843724/000110465922107852/amci-20220331xs4.htm"
@@ -407,7 +407,7 @@ export const CARDS: Record<string, CardText> = {
     "name": "Ethylene glycol (MEG)",
     "organism": "C. autoethanogenum",
     "oneLiner": "One of the two ingredients in PET bottles.",
-    "nerdNote": "Downstream processing, not direct fermentation: MEG made from LanzaTech ethanol has gone into Migros PET bottles. Direct microbial MEG is still at lab scale.",
+    "nerdNote": "Downstream processing, not direct fermentation: waste-gas ethanol is converted into MEG, which has been used in PET bottles. Direct microbial MEG is still at lab scale.",
     "status": "available",
     "sources": [
       "https://agfundernews.com/lanzatech-chief-sustainability-officer-theres-no-need-to-take-carbon-out-of-the-ground-theres-enough-above-ground-to-make-everything-we-need"
@@ -418,7 +418,7 @@ export const CARDS: Record<string, CardText> = {
     "name": "Isoprene",
     "organism": "C. autoethanogenum",
     "oneLiner": "The building block of rubber.",
-    "nerdNote": "Isoprene appears on LanzaTech's list of potential gas-fermentation chemicals. No commercial production is claimed.",
+    "nerdNote": "Isoprene is one of the chemicals gas fermentation could potentially make. No commercial production is claimed.",
     "status": "moonshot",
     "sources": [
       "https://lanzatech.com/wp-content/uploads/2023/01/LanzaTech-Corporate-Presentation_January-2023.pdf"

@@ -52,7 +52,6 @@ function Card({ id, card, owned, readable, lockedText, stats, action }: CardProp
               Source {i + 1}
             </a>
           ))}
-        {!card.verified && <small>Draft, not yet reviewed</small>}
         {action}
       </div>
     </article>
@@ -65,14 +64,13 @@ export function ProductCard({ product, state }: { product: Product; state: GameS
   const stats: [string, string][] = [
     [owned ? 'Earns' : 'Would earn', `$${formatNumber(productPerSecond(state, product.id))}/s`],
   ];
-  if (product.realHost) stats.push(['Really made by', product.realHost]);
   return (
     <Card
       id={product.id}
       card={product}
       owned={owned}
       readable={owned || moonshot || state.revealed.includes(product.id)}
-      lockedText="Unlock to read the science."
+      lockedText="Unlock to learn more."
       stats={stats}
       action={<ProductButton product={product} state={state} />}
     />
@@ -89,7 +87,7 @@ export function ChassisCard({ chassis, state }: { chassis: Chassis; state: GameS
       card={chassis}
       owned={owned}
       readable={owned || chassis.id === 'moonshot' || state.revealed.includes(chassis.id)}
-      lockedText="Study it to read the science."
+      lockedText="Study it to learn more."
       stats={[['Products unlocked', `${unlocked} of ${products.length}`]]}
       action={<StudyButton chassis={chassis} state={state} />}
     />

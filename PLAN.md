@@ -66,6 +66,7 @@ The design notes left these open or contradicted themselves. Change any before M
 | 11 | Taps fade once income grows (M2 playtest) | Add a fourth upgrade, Tap power. It raises what each tap pays, on both dishes. |
 | 12 | Card sheet (Dec 2026) replaces the design notes' cards | 8 chassis and 33 products. New chassis: *Clostridium autoethanogenum*. Lovastatin replaces the polyketide antibiotic, Cultivated chicken replaces Chicken nuggets, and Waste-gas acetone replaces CO₂-derived acetone. Sophorolipids sit under Yeast and Norleucine under E. coli. |
 | 13 | Assign scientists to organisms? | Cut. Scientists only earn RP. |
+| 14 | Show the real host separately (`realHost`)? | No. Where it matters, the science note says it. |
 
 ## 4. Economy v1
 
@@ -222,7 +223,6 @@ type Product = {
   status: 'available' | 'development' | 'moonshot';
   oneLiner: string;            // 90 characters max
   nerdNote: string;            // 280 characters max
-  realHost?: string;           // when the real organism differs from the game branch
   sources: string[]; verified: boolean; reviewedOn?: string;
 }
 ```
