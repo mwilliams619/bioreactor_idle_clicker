@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { apply } from '../src/core/actions';
 import { prestigeMultiplier } from '../src/core/economy';
-import { freezeStepsGained } from '../src/core/prestige';
+import { freezeBonusPercent, freezePreview, freezeStepsGained } from '../src/core/prestige';
 import { newGame, type GameState } from '../src/core/state';
 
 const ready = (): GameState => ({
@@ -33,6 +33,9 @@ describe('freeze', () => {
       tutorialDone: true,
     });
     expect(prestigeMultiplier(s)).toBeCloseTo(1.6, 12);
+    // What the dialog promised is what the player gets.
+    expect(freezePreview(ready())).toEqual({ gainPercent: 40, totalPercent: 60 });
+    expect(freezeBonusPercent(s)).toBe(60);
   });
 
   it('needs Aspergillus and an unlocked product to keep', () => {

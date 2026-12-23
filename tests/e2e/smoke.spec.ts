@@ -119,3 +119,63 @@ test('the notebook shows every card with its icon', async ({ page }) => {
   await expect(page.getByTestId('card-xenobots').locator('.badge')).toHaveText('Moonshot');
   await expect(page.getByTestId('card-insulin').locator('.nerd-note')).toHaveCount(0);
 });
+
+/** Start from a late-game save, last written `secondsAgo`. Later reloads keep their own save. */
+async function seedSave(page: Page, secondsAgo: number) {
+  await page.addInitScript((ago) => {
+    if (localStorage.getItem('bioreactor.save')) return;
+    const state = {
+      money: 5e13, rp: 2e6, lifetimeMoney: 2e14, starterTaps: 5, tutorialDone: true, freezeSteps: 1,
+      levels: { bioreactor: 90, sensors: 40, microbes: 70, taps: 30 },
+      scientists: { grad: 40, postdoc: 20, pi: 5 },
+      chassis: ['yeast', 'ecoli', 'aspergillus'],
+      products: ['riboflavin', 'ethanol', 'insulin', 'citric-acid'],
+      selectedProduct: 'citric-acid',
+      revealed: ['yeast', 'ecoli', 'aspergillus', 'riboflavin', 'ethanol', 'insulin', 'citric-acid'],
+    };
+    localStorage.setItem('bioreactor.save', JSON.stringify({ version: 3, savedAt: Date.now() - ago * 1000, state }));
+  }, secondsAgo);
+}
+
+test('freezing the strain keeps one product and the bonus', async ({ page }) => {
+  await seedSave(page, 0);
+  await page.goto('/');
+  await page.getByTestId('tab-research').tap();
+  await page.getByTestId('freeze').tap();
+  const dialog = page.getByTestId('freeze-dialog');
+  await expect(dialog).toContainText('+40% money and RP forever (+50% in total)');
+  await expect(page.getByTestId('freeze-confirm')).toBeDisabled();
+
+  await dialog.getByRole('button', { name: 'Cancel' }).tap();
+  await expect(page.getByTestId('bonus')).toHaveText('Strain +10%');
+  await expectBigTargets(page);
+
+  await page.getByTestId('freeze').tap();
+  await page.getByTestId('keep-insulin').tap();
+  await page.getByTestId('freeze-confirm').tap();
+  await expect(dialog).toBeHidden();
+  await page.reload();
+  await expect(page.getByTestId('bonus')).toHaveText('Strain +50%');
+  await expect(page.getByTestId('buy-bioreactor')).toContainText('Lv 1');
+  await page.getByTestId('tab-research').tap();
+  await expect(page.getByTestId('product-insulin')).toContainText('In the tank');
+  await expect(page.getByTestId('unlock-ethanol')).toBeVisible();
+  await expect(page.getByTestId('study-aspergillus')).toBeVisible();
+  await expect(page.getByTestId('freeze')).toHaveCount(0);
+});
+
+test('shows what was earned while away, and remembers mute', async ({ page }) => {
+  await seedSave(page, 2 * 3600 + 10 * 60);
+  await page.goto('/');
+  const away = page.getByTestId('away');
+  await expect(away).toContainText('2 h 10 min');
+  await away.getByRole('button').tap();
+  await expect(away).toBeHidden();
+
+  const sound = page.getByTestId('mute');
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  await sound.tap();
+  await page.reload();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  await expect(away).toBeHidden();
+});

@@ -4,6 +4,7 @@ import { formatNumber } from '../core/format';
 import type { GameState } from '../core/state';
 import { CHASSIS, type Chassis } from '../data/chassis';
 import { PRODUCTS, type Product } from '../data/products';
+import { FreezeButton } from './Freeze';
 import { Icon } from './Icon';
 import { ProductButton, StudyButton } from './ResearchButtons';
 import { game, openCard } from './store';
@@ -12,6 +13,7 @@ export function Research() {
   const s = game.value;
   return (
     <section class="panel" data-testid="research" aria-label="Research">
+      <FreezeButton />
       {CHASSIS.map((chassis) => (
         <ChassisGroup key={chassis.id} chassis={chassis} state={s} />
       ))}

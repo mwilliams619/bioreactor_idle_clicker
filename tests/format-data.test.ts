@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatCost, formatNumber } from '../src/core/format';
+import { formatCost, formatDuration, formatNumber } from '../src/core/format';
 import { CARDS } from '../src/data/cards';
 import { CHASSIS, CHASSIS_BY_ID } from '../src/data/chassis';
 import { PRODUCTS } from '../src/data/products';
@@ -17,6 +17,12 @@ describe('formatCost', () => {
     [0, '0'], [15, '15'], [18.3, '18.3'], [18.31, '18.4'], [999.99, '1.00K'], [1000, '1.00K'],
     [1231, '1.24K'], [24_000, '24.0K'], [999_001, '1.00M'], [1.231e22, '1.24e22'],
   ])('%d → %s', (value, text) => expect(formatCost(value)).toBe(text));
+});
+
+describe('formatDuration', () => {
+  it.each([[300, '5 min'], [3599, '59 min'], [7200, '2 h'], [7859, '2 h 10 min']])('%d s → %s', (s, text) =>
+    expect(formatDuration(s)).toBe(text),
+  );
 });
 
 describe('data', () => {

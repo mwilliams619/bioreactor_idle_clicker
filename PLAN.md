@@ -65,6 +65,7 @@ The design notes left these open or contradicted themselves. Change any before M
 | 10 | What survives a freeze? | One chosen product, its chassis, the permanent bonus, codex text already revealed. Everything else resets, including RP and scientists. |
 | 11 | Taps fade once income grows (M2 playtest) | Add a fourth upgrade, Tap power. It raises what each tap pays, on both dishes. |
 | 12 | Card sheet (Dec 2026) replaces the design notes' cards | 8 chassis and 33 products. New chassis: *Clostridium autoethanogenum*. Lovastatin replaces the polyketide antibiotic, Cultivated chicken replaces Chicken nuggets, and Waste-gas acetone replaces CO₂-derived acetone. Sophorolipids sit under Yeast and Norleucine under E. coli. |
+| 13 | Assign scientists to organisms? | Cut. Scientists only earn RP. |
 
 ## 4. Economy v1
 
@@ -92,9 +93,6 @@ B, S, M and T (Tap power) start at level 1. Level-up cost = `base * growth^(leve
 | Grad Student | 100 | 1.30 | 0.2 RP/s |
 | Postdoc | 100,000 | 1.35 | 2 RP/s |
 | PI | 100,000,000 | 1.40 | 20 RP/s |
-
-**Scientist assignment** (Milestone 4, not in the simulation): each scientist assigned to a chassis gives -1% research
-cost (max -25%) and +2% output (max +50%) for that chassis. Assigned scientists still produce RP. Re-run the sim after adding it.
 
 **Taps:** ignore anything over 15 per second.
 **Offline:** RP and $ at the current rates, up to 8 hours. Rates cannot change while away, so this is `rate * seconds`.
@@ -175,11 +173,11 @@ no wait over 5.5 h for the active profile.
 
 ## 5. Milestones
 
-### M0: Skeleton
+### M0: Skeleton (done)
 Scaffold the stack, folders, CLAUDE.md, and scripts: `dev`, `build`, `test`, `sim`, `check`.
 **Done when:** the app shows an empty portrait layout at 390×844, and build and tests pass.
 
-### M1: Core economy, no UI
+### M1: Core economy, no UI (done)
 State, formulas, actions, tick, save/load with a version number, offline earnings, sim.
 **Done when:**
 - Unit tests cover every formula, the Sensors cap on both sides, unaffordable purchases, and locked products.
@@ -187,25 +185,25 @@ State, formulas, actions, tick, save/load with a version number, offline earning
 - The save round-trips; a corrupt save falls back safely and keeps a backup copy.
 - `npm run sim` meets the targets.
 
-### M2: Playable screen
+### M2: Playable screen (done)
 Top bar, tappable bioreactor and petri dish, three upgrade buttons, hiring, plain product list. Placeholder art.
 Bioreactor bubbles respond to taps and take the selected product's colour. Add buy ×1 / ×10 / Max.
 **Done when:** a new player can reach Insulin on a phone; tap targets are at least 44 px; it holds 60 fps while tapping.
 
 **Stop here for a human playtest. Do not start M3 until I say the tapping feels good.**
 
-### M3: Tutorial and Lab Notebook
+### M3: Tutorial and Lab Notebook (done)
 Tutorial: 5 taps → free Riboflavin → prompt to tap the petri dish → study E. coli → done. Skippable, and resumes after a reload.
 Notebook: Chassis tab and Products tab. Cards show badge, icon, one-liner, nerd note and game stats.
 Locked moonshot cards show their name, badge and nerd note.
 When Microbes exceed the Sensors cap, show it on the button with a link to "you can't control what you can't measure".
 **Done when:** the Playwright test completes the tutorial from a clean save, and all 33 products and 8 chassis render from data.
 
-### M4: Scientists and prestige
-Assign scientists to a chassis. Freeze flow: one button, one sentence, choose the product to keep, confirm.
-**Done when:** tests cover exactly what resets and survives, and the sim still meets its targets with assignment on.
+### M4: Prestige (done)
+Freeze flow: one button, one sentence, choose the product to keep, confirm. Scientist assignment was cut (decision 13).
+**Done when:** tests cover exactly what resets and survives.
 
-### M5: Art, sound, polish
+### M5: Art, sound, polish (done)
 32×32 pixel icons of everyday items, one per product, drawn at integer scale. Short sounds with a mute toggle.
 Offline "while you were away" summary. Reduced-motion support. Badges use text as well as colour.
 Icons are generic objects: no real logos, brand names or recognisable packaging.

@@ -1,5 +1,7 @@
 // Petri dish art: colonies that grow, split and shift colour, plus a pipette that visits when tapped.
 // Purely decorative. Nothing here reads or changes the game state.
+import { reducedMotion } from './motion';
+
 const DISH = 72;
 const WIDTH = DISH + 6; // spare room on the right, out to the screen edge, for the pipette
 const CX = DISH / 2;
@@ -332,6 +334,11 @@ export function startDishCanvas(canvas: HTMLCanvasElement): DishCanvas {
       let y = ((clientY - box.y) / box.height) * height - cy + between(-1.5, 1.5);
       // Presses beside the dish, and keyboard presses, land somewhere on the agar.
       if (Math.hypot(x, y) > AGAR - 3) [x, y] = randomSpot();
+      if (reducedMotion()) {
+        // The colony simply appears: no pipette, falling drop or ripple.
+        colonies.push(newColony(x, y, between(0, COLONY_COLORS.length)));
+        return;
+      }
       if (pipette.away) {
         pipette.away = false;
         pipette.x = PIPETTE_OUT;

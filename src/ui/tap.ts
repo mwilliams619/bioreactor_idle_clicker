@@ -1,4 +1,6 @@
 // Fast tap input: reacts on press, counts every finger, and still works from a keyboard.
+import { reducedMotion } from './motion';
+
 const MAX_FLOATERS = 16;
 let floaters = 0;
 
@@ -31,10 +33,12 @@ export function floatText(text: string, x: number, y: number, kind: 'money' | 'r
   el.style.top = `${y - 20}px`;
   document.body.append(el);
   const animation = el.animate(
-    [
-      { transform: 'translate(-50%, -50%) scale(0.8)', opacity: 1 },
-      { transform: 'translate(-50%, -110px) scale(1.1)', opacity: 0 },
-    ],
+    reducedMotion()
+      ? [{ opacity: 1 }, { opacity: 0 }]
+      : [
+          { transform: 'translate(-50%, -50%) scale(0.8)', opacity: 1 },
+          { transform: 'translate(-50%, -110px) scale(1.1)', opacity: 0 },
+        ],
     { duration: 800, easing: 'ease-out' },
   );
   const done = () => {

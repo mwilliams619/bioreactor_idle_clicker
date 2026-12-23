@@ -22,3 +22,11 @@ function floorTo(value: number, decimals: number): string {
   const scale = 10 ** decimals;
   return (Math.floor(value * scale + 1e-9) / scale).toFixed(decimals);
 }
+
+/** 7800 → "2 h 10 min". */
+export function formatDuration(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  if (hours === 0) return `${minutes} min`;
+  return minutes % 60 === 0 ? `${hours} h` : `${hours} h ${minutes % 60} min`;
+}

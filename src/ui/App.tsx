@@ -1,6 +1,8 @@
 import { tutorialStep } from '../core/tutorial';
+import { Away } from './Away';
 import { BottomNav } from './BottomNav';
 import { Bioreactor } from './Bioreactor';
+import { FreezeDialog } from './Freeze';
 import { Notebook } from './Notebook';
 import { PetriDish } from './PetriDish';
 import { Research } from './Research';
@@ -19,6 +21,8 @@ export function App() {
       <Tutorial />
       {tab.value === 'notebook' ? <Notebook /> : <Lab panel={PANELS[tab.value]} />}
       <BottomNav />
+      <FreezeDialog />
+      <Away />
     </div>
   );
 }
